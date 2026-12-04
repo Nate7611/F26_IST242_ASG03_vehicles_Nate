@@ -1,9 +1,11 @@
 from abc import ABC, abstractmethod
+from functools import total_ordering
 
 from manufacturer import Manufacturer
 from auto_model import AutoModel
 
 
+@total_ordering
 class Vehicle(ABC):
     def __init__(self, manufacturer: Manufacturer, model: AutoModel, mpg: float):
         self._manufacturer = manufacturer
@@ -35,3 +37,16 @@ class Vehicle(ABC):
 
     def __str__(self) -> str:
         return f"({self._manufacturer}) {self._model}, {self._mpg:.2f} mpg"
+
+    def __lt__(self, other):
+        if not isinstance(other, Vehicle):
+            return NotImplemented
+        return self.release_year < other.release_year
+
+    def __eq__(self, other):
+        if not isinstance(other, Vehicle):
+            return NotImplemented
+        return self.release_year == other.release_year
+
+    def __hash__(self):
+        return hash(self.release_year)
